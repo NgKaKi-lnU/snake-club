@@ -1,6 +1,6 @@
 # Snake Club
 
-A responsive Snake game built with native HTML, CSS, and JavaScript modules. Use the arrow keys on desktop or the on-screen direction buttons on small screens. Eating fruit grows the snake and increases the score; hitting a wall or the snake's body ends the round.
+A responsive Snake game built with native HTML, CSS, and JavaScript modules. Use the arrow keys on desktop or the on-screen direction buttons on small screens. Eating fruit grows the snake and increases the score; colliding with the snake's body ends the round.
 
 Choose Easy for slower play and wraparound walls, or Hard for a faster pace that increases with your score and game over at the walls.
 
