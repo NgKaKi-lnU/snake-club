@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f3f6ef" />
+    <meta
+      name="description"
+      content="A fresh take on the classic Snake game. Collect fruit, grow longer, and see how high you can score."
+    />
+    <title>Snake Club — A little game of focus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app.mjs"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="#" aria-label="Snake Club home">
+          <span class="brand-mark" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          <span>snake<span class="brand-light">club</span></span>
+        </a>
+        <div class="header-note"><span class="online-dot"></span> A tiny break, well spent</div>
+      </header>
+
+      <main class="layout">
+        <section class="intro" aria-labelledby="page-title">
+          <p class="eyebrow"><span class="eyebrow-line"></span> THE CLASSIC, REIMAGINED</p>
+          <h1 id="page-title">A little snake.<br />A lot of <em>focus.</em></h1>
+          <p class="intro-copy">
+            Guide your growing green friend, grab a bite, and try not to get in your own way.
+            Ready for one more round?
+          </p>
+
+          <div class="how-to">
+            <h2>How to play</h2>
+            <div class="instruction">
+              <span class="instruction-icon arrow-icon" aria-hidden="true">↑</span>
+              <span>Use the <strong>arrow keys</strong> to change direction</span>
+            </div>
+            <div class="instruction">
+              <span class="instruction-icon fruit-icon" aria-hidden="true"></span>
+              <span>Eat fruit to <strong>grow and score</strong></span>
+            </div>
+            <div class="instruction">
+              <span class="instruction-icon avoid-icon" aria-hidden="true">↗</span>
+              <span>Watch your tail and the <strong>edges</strong></span>
+            </div>
+          </div>
+
+          <p class="small-print">No rush. Just you, the snake, and a little bit of luck.</p>
+        </section>
+
+        <section class="game-card" aria-label="Snake game">
+          <div class="game-topline">
+            <div>
+              <p class="card-eyebrow">YOUR LITTLE ARCADE</p>
+              <h2>Snake <span class="title-sparkle" aria-hidden="true">✳</span></h2>
+            </div>
+            <div class="game-status" id="game-status">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="status-label">Ready</span>
+            </div>
+          </div>
+
+          <div class="score-row" aria-label="Game statistics">
+            <div class="score-box">
+              <span class="score-label">SCORE</span>
+              <span class="score-value" id="score">00</span>
+            </div>
+            <div class="score-divider" aria-hidden="true"></div>
+            <div class="score-box">
+              <span class="score-label">SNAKE LENGTH</span>
+              <span class="score-value length-value" id="length">03 <span>units</span></span>
+            </div>
+            <span class="score-flourish" aria-hidden="true">✳</span>
+          </div>
+
+          <div class="board-frame">
+            <div
+              class="game-board"
+              id="game-board"
+              role="img"
+              aria-label="Snake game board. Press Start to play."
+            ></div>
+            <div class="board-overlay" id="board-overlay">
+              <div class="overlay-icon" aria-hidden="true">✳</div>
+              <p id="overlay-title">Ready when you are</p>
+              <span id="overlay-copy">Press start and use your arrow keys</span>
+            </div>
+          </div>
+
+          <div class="game-controls">
+            <div class="button-row">
+              <button class="button button-primary" id="start-button" type="button">
+                <span class="play-icon" aria-hidden="true"></span>
+                <span>Start game</span>
+              </button>
+              <button class="button button-secondary" id="restart-button" type="button">
+                <span class="restart-icon" aria-hidden="true">↻</span>
+                <span>Restart</span>
+              </button>
+            </div>
+            <p class="keyboard-hint"><span class="key-cap">↑</span> <span class="key-cap">←</span> <span class="key-cap">↓</span> <span class="key-cap">→</span> <span>to move</span></p>
+          </div>
+
+          <div class="touch-controls" aria-label="Touch controls">
+            <button type="button" class="touch-key touch-up" data-direction="up" aria-label="Move up">↑</button>
+            <button type="button" class="touch-key touch-left" data-direction="left" aria-label="Move left">←</button>
+            <button type="button" class="touch-key touch-down" data-direction="down" aria-label="Move down">↓</button>
+            <button type="button" class="touch-key touch-right" data-direction="right" aria-label="Move right">→</button>
+          </div>
+          <p class="game-footnote"><span aria-hidden="true">✦</span> Take it one bite at a time.</p>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <span>MADE FOR A MOMENT OF PLAY</span>
+        <span class="footer-heart" aria-hidden="true">♥</span>
+        <span>ONE MORE ROUND?</span>
+      </footer>
+    </div>
+  </body>
+</html>
