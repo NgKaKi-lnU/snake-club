@@ -1,10 +1,12 @@
 import {
+  DIFFICULTIES,
   DIRECTIONS,
   GRID_SIZE,
   createGame,
   restartGame,
   startGame,
   step,
+  tickDelay,
   turn,
 } from "./snake.mjs";
 
@@ -16,6 +18,7 @@ const scoreDisplay = document.querySelector("#score");
 const lengthDisplay = document.querySelector("#length");
 const startButton = document.querySelector("#start-button");
 const restartButton = document.querySelector("#restart-button");
+const difficultyButtons = document.querySelectorAll("[data-difficulty]");
 const overlayTitle = document.querySelector("#overlay-title");
 const overlayCopy = document.querySelector("#overlay-copy");
 const cells = [];
@@ -30,7 +33,6 @@ for (let index = 0; index < GRID_SIZE * GRID_SIZE; index += 1) {
 
 let game = createGame();
 let timer = null;
-const TICK_MS = 135;
 
 function render() {
   for (const cell of cells) cell.className = "cell";
@@ -61,11 +63,18 @@ function render() {
           ? "Board cleared"
           : "Ready";
   startButton.disabled = game.status !== "ready";
+  difficultyButtons.forEach((button) => {
+    button.disabled = game.status === "running";
+    button.setAttribute(
+      "aria-pressed",
+      String(button.dataset.difficulty === game.difficulty),
+    );
+  });
   overlay.classList.toggle("is-hidden", game.status === "running");
 
   if (game.status === "ready") {
     overlayTitle.textContent = "Ready when you are";
-    overlayCopy.textContent = "Press start and use your arrow keys";
+    overlayCopy.textContent = `Start ${game.difficulty} mode and use your arrow keys`;
     board.setAttribute("aria-label", "Snake game board. Press Start to play.");
   } else if (game.status === "gameover") {
     overlayTitle.textContent = "That's a wrap!";
@@ -85,29 +94,41 @@ function render() {
 
 function stopTimer() {
   if (timer !== null) {
-    window.clearInterval(timer);
+    window.clearTimeout(timer);
     timer = null;
   }
 }
 
+function scheduleNextTick() {
+  if (game.status === "running") {
+    timer = window.setTimeout(tick, tickDelay(game.score, game.difficulty));
+  }
+}
+
 function tick() {
+  timer = null;
   game = step(game);
   render();
-  if (game.status !== "running") stopTimer();
+  scheduleNextTick();
 }
 
 function begin() {
+  if (game.status !== "ready") return;
   game = startGame(game);
-  if (game.status === "running" && timer === null) {
-    timer = window.setInterval(tick, TICK_MS);
-  }
+  scheduleNextTick();
   render();
 }
 
 function restart() {
   stopTimer();
-  game = restartGame();
-  timer = window.setInterval(tick, TICK_MS);
+  game = restartGame(Math.random, game.difficulty);
+  scheduleNextTick();
+  render();
+}
+
+function selectDifficulty(difficulty) {
+  if (game.status === "running" || !Object.values(DIFFICULTIES).includes(difficulty)) return;
+  game = createGame(Math.random, difficulty);
   render();
 }
 
@@ -118,6 +139,11 @@ function handleDirection(direction) {
 
 startButton.addEventListener("click", begin);
 restartButton.addEventListener("click", restart);
+difficultyButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    selectDifficulty(button.dataset.difficulty);
+  });
+});
 
 window.addEventListener("keydown", (event) => {
   const direction = {

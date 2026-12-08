@@ -1,4 +1,9 @@
 export const GRID_SIZE = 20;
+export const DIFFICULTIES = Object.freeze({ EASY: "easy", HARD: "hard" });
+export const EASY_TICK_MS = 205;
+export const HARD_BASE_TICK_MS = 160;
+export const HARD_MIN_TICK_MS = 70;
+export const HARD_SPEEDUP_PER_POINT_MS = 8;
 
 export const DIRECTIONS = Object.freeze({
   up: Object.freeze({ x: 0, y: -1 }),
@@ -7,7 +12,7 @@ export const DIRECTIONS = Object.freeze({
   left: Object.freeze({ x: -1, y: 0 }),
 });
 
-export function createGame(random = Math.random) {
+export function createGame(random = Math.random, difficulty = DIFFICULTIES.EASY) {
   const snake = [
     { x: 10, y: 10 },
     { x: 9, y: 10 },
@@ -20,8 +25,14 @@ export function createGame(random = Math.random) {
     nextDirection: "right",
     food: createFood(snake, random),
     score: 0,
+    difficulty,
     status: "ready",
   };
+}
+
+export function tickDelay(score, difficulty) {
+  if (difficulty === DIFFICULTIES.EASY) return EASY_TICK_MS;
+  return Math.max(HARD_MIN_TICK_MS, HARD_BASE_TICK_MS - score * HARD_SPEEDUP_PER_POINT_MS);
 }
 
 export function createFood(snake, random = Math.random) {
@@ -48,8 +59,8 @@ export function startGame(game) {
   return { ...game, status: "running" };
 }
 
-export function restartGame(random = Math.random) {
-  return { ...createGame(random), status: "running" };
+export function restartGame(random = Math.random, difficulty = DIFFICULTIES.EASY) {
+  return { ...createGame(random, difficulty), status: "running" };
 }
 
 export function turn(game, direction) {
@@ -68,14 +79,22 @@ export function step(game, random = Math.random) {
   const direction = game.nextDirection;
   const vector = DIRECTIONS[direction];
   const head = game.snake[0];
-  const nextHead = { x: head.x + vector.x, y: head.y + vector.y };
+  const rawHead = { x: head.x + vector.x, y: head.y + vector.y };
+  const wraps = game.difficulty === DIFFICULTIES.EASY;
+  const nextHead = wraps
+    ? {
+        x: (rawHead.x + GRID_SIZE) % GRID_SIZE,
+        y: (rawHead.y + GRID_SIZE) % GRID_SIZE,
+      }
+    : rawHead;
   const eating = game.food?.x === nextHead.x && game.food?.y === nextHead.y;
   const bodyToCheck = eating ? game.snake : game.snake.slice(0, -1);
   const hitWall =
-    nextHead.x < 0 ||
-    nextHead.x >= GRID_SIZE ||
-    nextHead.y < 0 ||
-    nextHead.y >= GRID_SIZE;
+    !wraps &&
+    (nextHead.x < 0 ||
+      nextHead.x >= GRID_SIZE ||
+      nextHead.y < 0 ||
+      nextHead.y >= GRID_SIZE);
   const hitSelf = bodyToCheck.some(
     (segment) => segment.x === nextHead.x && segment.y === nextHead.y,
   );
